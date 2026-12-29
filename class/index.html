@@ -8,7 +8,7 @@
 <meta property="og:title" content="טוקי לכיתה: הר אוכל בוטנים?!">
 <meta property="og:description" content="משחק קצר לכיתה על איך בינה מלאכותית מנחשת, ולמה היא טועה.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Crect width='54' height='54' rx='14' fill='%23251450'/%3E%3Cpath d='M7 47V22Q8 3 26 5Q42 5 42 25L35 47Z' fill='%23f34457'/%3E%3Ccircle cx='30' cy='18' r='8' fill='white'/%3E%3Ccircle cx='31' cy='19' r='4'/%3E%3Cpath d='M40 16Q54 17 50 32L39 26Z' fill='%23ffd23f'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Classroom version of a kids' game about Tuki, a wind-up toy parrot who guesses words. It opens with four short looks inside his brain, then Tuki guesses, where he decides that a mountain eats peanuts, story making, a detective game and a short experiment about whether he means it when he says I love you. Polite words only. Hebrew and English, for a big screen or tablet.">
+<meta name="claude:search" content="Classroom version of a kids' game about Tuki, a wind-up toy parrot who guesses words. It opens with four short looks inside his brain, then a game where you ask him anything and watch him check every sentence he knows and say the closest one, then Tuki guesses, where he decides that a mountain eats peanuts, story making and a detective game. Polite words only. Hebrew and English, for a big screen or tablet.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#19B5A5">
@@ -54,6 +54,20 @@ button:disabled{cursor:default}
 .play .mind li{animation:none;transition:background .2s}.play .mind li.new{animation:popin .35s}
 .seg{display:flex;justify-content:center;gap:6px;padding-bottom:10px}.seg button{background:#fff;border-radius:16px;padding:0 18px;font:600 18px var(--disp);direction:ltr}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
 .ans em{font-style:normal;display:inline-block;transition:transform .12s}.ans em.sing{transform:translateY(-7px) scale(1.1)}.slot.sing{transform:translateY(-6px) scale(1.08);transition:transform .12s;animation:none}
+.mind li.now{background:#fff;box-shadow:0 0 0 4px #FFC72C;transform:scale(1.04);z-index:1}.mind li{position:relative}.mind .scored{flex-wrap:wrap;animation:none}.mind li .tx{flex:1}
+.close{flex:1 0 100%;display:flex;align-items:center;gap:9px;font:600 16px/1 var(--disp)}.close i{flex:1;height:12px;background:#DDD3F3;border-radius:6px;overflow:hidden}.close u{display:block;height:100%;border-radius:6px}.close b{min-width:5.2em}.close .grow{animation:grow .7s ease-out both}@keyframes grow{from{width:0}}
+.brain .lens{width:46px;height:46px;position:absolute;inset-inline-start:-16px;top:-14px;animation:lens .8s ease-in-out infinite alternate;z-index:2}@keyframes lens{from{transform:rotate(-10deg)}to{transform:translate(8px,5px) rotate(8deg)}}
+.qq{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--ink);color:#fff;border-radius:14px;padding:6px 10px;font:600 20px/1.2 var(--disp);margin-bottom:9px}.brain .qq .lens{position:static;width:24px;height:24px;animation:none}.qq .lens path{stroke:#fff}
+.bird{position:relative}.thinking>svg{animation:tilt 1s ease-in-out infinite alternate;transform-origin:50% 90%}@keyframes tilt{from{rotate:-5deg}to{rotate:6deg}}
+.dots3{position:absolute;top:-22px;left:50%;translate:-50%;display:flex;gap:7px}.dots3 i{width:13px;height:13px;border-radius:50%;background:#fff;animation:dot .9s infinite alternate}.dots3 i:nth-child(2){animation-delay:.2s}.dots3 i:nth-child(3){animation-delay:.4s}@keyframes dot{from{opacity:.25}}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}.ask .qs .go{font-size:21px;padding-inline:10px;min-height:60px}.qs .was{background:#FFC72C;box-shadow:0 5px 0 #C99700;color:var(--ink)}
+.ans.wait{background:#4B3488;color:#fff;animation:none}.mind li button{background:none;min-height:40px;width:36px;flex:none;padding:0;margin-inline-end:-6px}.mind li button svg{width:14px;height:14px}
+.shelf{display:grid;justify-items:center;gap:12px;margin-top:16px;text-align:center}.shelf p{font:600 22px/1.2 var(--disp)}.shelf div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.shelf .tell{width:auto;font-size:20px;box-shadow:0 5px 0 #2C9C8E}.shelf .tell svg{width:36px;height:36px;flex:none}
+.play .mind .cand{box-shadow:inset 0 0 0 3px #FFC72C;background:#FFF5D3}[data-t=ask] .coach p{font-size:clamp(22px,2.6vw,32px)}
+.play .st.big{font:600 20px/1.2 var(--disp);color:#5A35B0}
+@media(max-width:860px){.qs{gap:9px}.ask .qs .go{font-size:18px;min-height:56px;padding-inline:6px}.close{font-size:15px}.shelf .tell{font-size:18px}.qq{font-size:18px}}
+@media(max-width:700px){.top h1{font-size:17px}.top>button{padding:0 10px;font-size:14px}.tabs button{padding:0 3px!important}}
+.brain .ans{animation:none}.mind li button svg{width:14px!important;height:14px!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -117,7 +131,7 @@ figure{margin:0;text-align:center;font:600 17px/1.25 var(--disp)}figcaption{padd
 @media(max-width:700px){.wrap{padding:0 10px}.top{flex-wrap:wrap;gap:8px}.tabs{order:9;flex:1 0 100%}.tabs button{flex:1 1 auto;padding:0 5px;font-size:14px}.said{gap:3px;height:54px;padding:8px 4px 0}.slot{border-radius:10px;font-size:13px}.word text{font-size:12px}.go{padding:0 15px;font-size:18px}}
 </style>
 <div class="wrap">
-  <header class="top"><h1 id="t-title"></h1><div class="tabs"><button data-tab="brain"></button><button data-tab="fam"></button><button data-tab="make"></button><button data-tab="det"></button><button data-tab="heart"></button></div><button id="b-voice"></button><button id="b-lang"></button></header>
+  <header class="top"><h1 id="t-title"></h1><div class="tabs"><button data-tab="brain"></button><button data-tab="ask"></button><button data-tab="fam"></button><button data-tab="make"></button><button data-tab="det"></button></div><button id="b-nk"></button><button id="b-voice"></button><button id="b-lang"></button></header>
   <div class="coach"><p id="coach" aria-live="polite"></p><button class="quiet" id="b-hint"></button><button class="go" id="b-go"></button></div>
 </div>
 <div class="wrap"><div class="seg" id="seg" role="group" hidden><button data-n="3">3×3</button><button data-n="4">4×4</button><button data-n="5">5×5</button></div></div>
@@ -227,7 +241,7 @@ i:'<path d="M20 4q-3-5-8-3 4 3 4 7z" fill="#FFC72C"/><circle cx="21" cy="25" r="
 const SIC={farts:'<path d="M5 41L30 16" fill="none" stroke="#2A7DE1" stroke-width="8" stroke-linecap="round"/><path d="M26 10l12 12 4-4L30 6z" fill="#8FDBFF"/><g fill="none" stroke="#8FDBFF" stroke-width="2.500"><circle cx="41" cy="7" r="4"/><circle cx="43" cy="32" r="3"/></g>',poo:'<path d="M3 12h42v8H3z" fill="#C07A45"/><path d="M7 20h6v24H7zM35 20h6v24h-6z" fill="#8A5228"/>',toilet:'<path d="M18 40V10a6 6 0 0 1 12 0v30z" fill="#3FA85A"/><path d="M18 28H12a5 5 0 0 1-5-5v-6M30 24h6a5 5 0 0 0 5-5v-5" fill="none" stroke="#3FA85A" stroke-width="7" stroke-linecap="round"/><path d="M13 38h22l-3 9H16z" fill="#FF8A4C"/>'};
 const HUE=['#FFC72C','#5BD98F','#FF8DB8','#6CCBFF','#C3A6FF','#FF8A4C','#C8E84A','#F4F1FF','#E8B98A','#4FE0D0'];
 const T={
-en:{title:'Tuki AI: Let\'s teach him!',tabs:['His brain','Tuki guesses','Teach him','Detective','Experiment'],hello:'Hello! I am Tuki!',von:'Sounds on',voff:'Sounds off',lang:'עברית',go:'Wind him up',hint:'Show his trail',next:'Next case',back:'Undo',fresh:'Start over',cls:'Classroom version',home:'Home version',size:['Map: small','Map: medium','Map: big'],
+en:{title:'Tuki AI: Let\'s teach him!',tabs:['His brain','Ask him','Tuki guesses','Teach him','Detective'],hello:'Hello! I am Tuki!',von:'Sounds on',voff:'Sounds off',lang:'עברית',go:'Wind him up',hint:'Show his trail',next:'Next case',back:'Undo',fresh:'Start over',cls:'Classroom version',home:'Home version',size:['Map: small','Map: medium','Map: big'],
  m:['Tap a word to start a story.','Keep going, one word from every row.','Keep going, one word from every row.','What comes next?','And how does it end?'],m1:'Your story is a road. Wind Tuki up, or tap another story!',copy:'He copied your story. Make more so he can mix them!',nomix:'Your roads never cross, so he can only copy. Use a word that is already lit!',mix:'Ha! Nobody taught him that. He mixed your stories!',many:'The map is full. Remove a story to add another.',
  add:['Who is it?','What does he do?','What thing?','With whom?','Where?'],eg:['Mom','tickles','pizza','with a dog','in the bath'],ok:'Add it',no:'Cancel',max:'This row is full.',
  d:n=>`Tuki said this! Find the ${n} stories he mixed.`,left:n=>`${n} more to find.`,full:'That is enough stories. Take one back first.',right:(a,n)=>`${a} of ${n} are right. Swap something!`,solved:'Case solved! Look at his brain: he mixed them.',lvl:n=>`Case ${n}`,
@@ -242,8 +256,8 @@ en:{title:'Tuki AI: Let\'s teach him!',tabs:['His brain','Tuki guesses','Teach h
  fwhy:(a,b)=>`Nobody taught him that! "${a}" has the same color as "${b}", so he guessed.`,
  yes:'Yes',nope:'No',dunno:'Not sure',me:'Me!',him:'Tuki',himr:'Hmm. Which word did you tap just before he said it?',means:'He means it',taught:'Someone taught him to say it',
  end:{t:'You worked it out! He says what he was taught. You can still love him, like a teddy.',m:'Could you get him to say he loves a stinky sock? Try it, then ask yourself again.',d:'Good question to keep! Try teaching him a few more things.'},hug:'Now tell someone you love them yourself. No parrot needed!',again:'Run it again',
- sum:'For grown-ups',det:'Tuki is a real, tiny next-word model: each story adds roads between neighboring words, and he picks among the roads leading out at random. Chatbots look back over the whole conversation and learn from vast amounts of text, and you usually cannot trace their sentence to a few stories. The experiment has no wrong answers. If your child says "yes, he loves me", ask "how could we check?" The guessing rounds show another real idea: words used in similar ways end up close together inside a model, so it can guess sentences it never saw. Context really means all the words around a question. Real models can make things up for other reasons too. Words the kids add stay on this device.'},
-he:{title:'טוקי AI: בואו נלמד אותו!',tabs:['המוח','טוקי מנחש','מלמדים אותו','בלשים','ניסוי'],hello:'שלום! אני טוקי!',von:'עם צלילים',voff:'בלי צלילים',lang:'English',go:'למתוח את הקפיץ',hint:'להראות את הדרך',next:'התיק הבא',back:'ביטול',fresh:'מתחילים מחדש',cls:'גרסה לכיתה',home:'גרסה לבית',size:['מפה: קטנה','מפה: בינונית','מפה: גדולה'],
+ sum:'For grown-ups',det:'Tuki is a real, tiny next-word model: each story adds roads between neighboring words, and he picks among the roads leading out at random. Chatbots look back over the whole conversation and learn from vast amounts of text, and you usually cannot trace their sentence to a few stories. In Ask him, Tuki keeps whole sentences and says the closest one. A real chatbot does not search a list of sentences: it learned patterns and builds its answer word by word. What is alike: it also answers when it has no good answer, and it does not feel what it says. If your child says "yes, he loves me", ask "how could we check?" The guessing rounds show another real idea: words used in similar ways end up close together inside a model, so it can guess sentences it never saw. Context really means all the words around a question. Real models can make things up for other reasons too. Words the kids add stay on this device.'},
+he:{title:'טוקי AI: בואו נלמד אותו!',tabs:['המוח','שואלים אותו','טוקי מנחש','מלמדים אותו','בלשים'],hello:'שלום! אני טוקי!',von:'עם צלילים',voff:'בלי צלילים',lang:'English',go:'למתוח את הקפיץ',hint:'להראות את הדרך',next:'התיק הבא',back:'ביטול',fresh:'מתחילים מחדש',cls:'גרסה לכיתה',home:'גרסה לבית',size:['מפה: קטנה','מפה: בינונית','מפה: גדולה'],
  m:['לחצו על מילה כדי להתחיל סיפור.','ממשיכים, מילה אחת מכל טור.','ממשיכים, מילה אחת מכל טור.','מה בא עכשיו?','ואיך זה נגמר?'],m1:'הסיפור שלכם הוא דרך. מתחו את הקפיץ, או המציאו עוד סיפור!',copy:'הוא העתיק סיפור שלכם. המציאו עוד, כדי שיהיה לו מה לערבב!',nomix:'הדרכים לא נפגשות, אז הוא רק מעתיק. השתמשו במילה שכבר מוארת!',mix:'חה! אף אחד לא לימד אותו את זה. הוא ערבב לכם את הסיפורים!',many:'המפה מלאה. מחקו סיפור כדי להוסיף חדש.',
  add:['מי זה?','מה הוא עושה?','איזה דבר?','עם מי?','איפה?'],eg:['אבא','מדגדג','פיצה','עם כלב','באמבטיה'],ok:'להוסיף',no:'ביטול',max:'הטור הזה מלא.',
  d:n=>`טוקי אמר את זה! מצאו את ${n} הסיפורים שהוא ערבב.`,left:n=>n===1?'נשאר עוד סיפור אחד.':`נשארו עוד ${n} סיפורים.`,full:'יש כבר מספיק סיפורים. קודם החזירו אחד.',right:(a,n)=>`${a} מתוך ${n} נכונים. החליפו משהו!`,solved:'התיק נפתר! הסתכלו במוח: הנה מה שהוא ערבב.',lvl:n=>`תיק ${n}`,
@@ -258,9 +272,9 @@ he:{title:'טוקי AI: בואו נלמד אותו!',tabs:['המוח','טוקי 
  fwhy:(a,b)=>`אף אחד לא לימד אותו את זה! ל"${a}" יש אותו צבע כמו ל"${b}", אז הוא ניחש.`,
  yes:'כן',nope:'לא',dunno:'לא בטוח',me:'אני!',him:'טוקי',himr:'המממ. על איזו מילה לחצתם רגע לפני שהוא אמר את זה?',means:'הוא מתכוון לזה',taught:'לימדו אותו להגיד את זה',
  end:{t:'גיליתם! הוא אומר מה שלימדו אותו. ואפשר לאהוב אותו בכל זאת, כמו דובי.',m:'אפשר לגרום לו להגיד שהוא אוהב גרב מסריח? נסו, ואז תשאלו את עצמכם שוב.',d:'שאלה טובה לשמור! נסו ללמד אותו עוד כמה דברים.'},hug:'עכשיו תגידו בעצמכם למישהו שאתם אוהבים אותו. בלי תוכי!',again:'עוד פעם',
- sum:'למבוגרים',det:'טוקי הוא מודל אמיתי וזעיר שמנחש את המילה הבאה: כל סיפור מוסיף דרכים בין מילים שכנות, והוא בוחר באקראי בין הדרכים שיוצאות מכל מילה. צ\'אטבוטים מסתכלים על כל השיחה ולומדים מכמויות עצומות של טקסט, ובדרך כלל אי אפשר לעקוב מאיזה סיפור הגיע משפט שלהם. בניסוי אין תשובה לא נכונה. אם הילד אומר "כן, הוא אוהב אותי", שאלו "איך אפשר לבדוק?". הניחושים מראים עוד רעיון אמיתי: מילים שמשתמשים בהן באופן דומה נמצאות קרוב זו לזו בתוך המודל, ולכן הוא יכול לנחש משפטים שלא ראה. הקשר הוא בעצם כל המילים שמסביב לשאלה. למודל אמיתי יש עוד סיבות להמציא. המילים שהילדים מוסיפים נשמרות רק במכשיר הזה.'}};
+ sum:'למבוגרים',det:'טוקי הוא מודל אמיתי וזעיר שמנחש את המילה הבאה: כל סיפור מוסיף דרכים בין מילים שכנות, והוא בוחר באקראי בין הדרכים שיוצאות מכל מילה. צ\'אטבוטים מסתכלים על כל השיחה ולומדים מכמויות עצומות של טקסט, ובדרך כלל אי אפשר לעקוב מאיזה סיפור הגיע משפט שלהם. ב"שואלים אותו" טוקי שומר משפטים שלמים ובוחר את הקרוב ביותר. צ\'אטבוט אמיתי לא מחפש ברשימת משפטים: הוא למד דפוסים, ובונה תשובה מילה אחרי מילה. מה שדומה: גם הוא עונה כשאין לו תשובה טובה, ולא מרגיש את מה שהוא אומר. אם ילד אומר "הוא אוהב אותי", שאלו "איך אפשר לבדוק?". הניחושים מראים עוד רעיון אמיתי: מילים שמשתמשים בהן באופן דומה נמצאות קרוב זו לזו בתוך המודל, ולכן הוא יכול לנחש משפטים שלא ראה. הקשר הוא בעצם כל המילים שמסביב לשאלה. למודל אמיתי יש עוד סיבות להמציא. המילים שהילדים מוסיפים נשמרות רק במכשיר הזה.'}};
 
-let S={n:3,br:0,bk:[],bo:false,fr:1,fp:0,fs:null,fd:[],fk:[],size:3,cls:true,other:{own:[[],[],[],[],[]],stories:[]},lang:'he',tab:'brain',own:[[],[],[],[],[]],stories:[],hue:0,lvl:1,kase:null,laid:[],ok:false,hint:false,voice:true,hs:0,taught:[]};
+let S={nk:true,qa:['love'],qq:null,qr:null,qn:0,n:3,br:0,bk:[],bo:false,fr:1,fp:0,fs:null,fd:[],fk:[],size:3,cls:true,other:{own:[[],[],[],[],[]],stories:[]},lang:'he',tab:'brain',own:[[],[],[],[],[]],stories:[],hue:0,lvl:1,kase:null,laid:[],ok:false,hint:false,voice:true,hs:0,taught:[]};
 let busy=false,msg='',G=null,draft=[],lastSaid=null,heard=new Set();
 const t=()=>T[S.lang],he=()=>S.lang==='he'?1:0;
 const SAFE={farts:['brushes','מצחצח'],poo:['a table','שולחן'],toilet:['a cactus','קקטוס']};
@@ -285,7 +299,7 @@ const SZ=[3,4,5],board=()=>S.tab==='make'||S.tab==='det',cols=()=>S.tab==='det'?
 const text=w=>w.map(lb).join(' ');
 const active=()=>S.tab==='fam'?fst():S.tab==='make'?S.stories:S.tab==='det'?S.kase.cards.filter(c=>S.laid.includes(c.id)):[{id:'hy',w:['i','love','you'],c:HUE[2]},...S.taught.map((w,i)=>({id:'h'+w,w:['i','love',w],c:HUE[[0,1,3,5,4,6,8,9][i%8]]}))];
 const hops=w=>w.map((x,i)=>[i?w[i-1]:'^',x]);
-const save=()=>{try{localStorage.setItem('tuki-class-4',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('tuki-class-5',JSON.stringify(S))}catch(e){}};
 const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)],mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
 // ---- sound and voice ----
@@ -349,10 +363,11 @@ const see=()=>{const c=document.querySelector('.coach');if(c.getBoundingClientRe
 async function walk(force){used=[];clueId=null;hush();turn++;busy=true;msg='';see();ui();paint();slots([]);$('coco').classList.add('walk');for(let i=0;i<6;i++)tone(700+i*60,.04,'square',.04,i*.06);put(...G.P['^']);await wait(380);
   const all=[...$('roads').children],N=cols().length;let cur='^',out=[];
   for(let i=0;i<N;i++){const o=all.filter(p=>p.a===cur&&p.i===i),p=force?o.find(q=>q.card.id===force[i])||o[0]:pick(o);
+    if(!force&&S.tab==='make'&&S.stories.length>1){cand=S.stories.filter(c=>c.w[i]!==undefined&&(!i||c.w[i-1]===cur)).map(c=>c.id);stx=i?AK[S.lang].after(lb(cur)):AK[S.lang].start;mindUi();await wait(cand.length>1?1000:650)}
     if(o.length>1&&!force){$('coco').classList.remove('walk');for(let k=0,n=Math.min(7,o.length*2+1);k<n;k++){o.forEach((q,j)=>q.classList.toggle('hot',j===k%o.length));tone(900,.03,'square',.04);await wait(60+k*16)}$('coco').classList.add('walk')}
     o.forEach(q=>{q.classList.toggle('hot',q===p);q.classList.toggle('dim',q!==p)});
     const L=p.getTotalLength(),D=RM.matches?1:560,t0=performance.now();await new Promise(ok=>{const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/D)),q=p.getPointAtLength(L*k);put(q.x,q.y-G.r*1.9*(i?1:k));k<1?requestAnimationFrame(f):ok()};requestAnimationFrame(f)});
-    out.push({w:p.b,c:p.card.c});if(p.card.id.startsWith('g:'))clueId='t3';else used=pieces(out.map(q=>q.w));mindUi();if(out.length===2)out[0].c=p.card.c;slots(out);note(p.b);if(!S.cls&&(p.b==='farts'||p.b==='poo')){puff(p.b);await wait(500)}cur=p.b;await wait(190)}
+    out.push({w:p.b,c:p.card.c});cand=[];stx='';if(p.card.id.startsWith('g:'))clueId='t3';else used=pieces(out.map(q=>q.w));mindUi();if(out.length===2)out[0].c=p.card.c;slots(out);note(p.b);if(!S.cls&&(p.b==='farts'||p.b==='poo')){puff(p.b);await wait(500)}cur=p.b;await wait(190)}
   $('coco').classList.remove('walk');await speak(out.map(q=>q.w));busy=false;return out.map(q=>q.w)}
 
 // ---- page ----
@@ -371,45 +386,90 @@ const BR={he:{know:['הפיל אוכל בוטנים','הסוס אוכל עשב',
  first:'לחצו על משפט כדי ללמד אותו.',ask:['','מה הפיל אוכל?','מה הזברה אוכלת?','ממה עשוי הירח?'],like:'דומה ל',
  ans:['','הפיל אוכל בוטנים!','הזברה אוכלת עשב!','הירח עשוי מגבינה!'],
  end:['עכשיו זה במוח שלו!','קל! את זה הוא כבר שמע.','נכון! הסוס היה הרמז. לרמז כזה קוראים הקשר.','אופס, טעות! הוא רק ניחש, אבל נשמע בטוח. לכן תמיד בודקים.'],
- mind:'המוח של טוקי',sure:'בטוח לגמרי',half:'לא בטוח, מנחש',next:'ממשיכים',go:'עכשיו אתם: מה טוקי ינחש?',guess:'קודם נחשו בקול!',
+ mind:'המוח של טוקי',sure:'בטוח לגמרי',half:'לא בטוח, מנחש',next:'ממשיכים',go:'עכשיו שאלו אותו אתם!',guess:'קודם נחשו בקול!',
  st:{none:'המוח ריק. למדו אותו משהו!',pick:'בחרו זוג, ונראה מה ייכנס לכאן.',know:n=>n===1?'יודע משפט אחד':`יודע ${n} משפטים`,look:'מחפש במוח…',copy:'חוזר על משפט אחד',mix:n=>`מערבב ${n} משפטים`,guess:'מנחש לפי הרמז הזה',find:'אילו משפטים הוא ערבב?'},del:'למחוק'},
 en:{know:['The elephant eats peanuts','The horse eats grass','Cheese is round and yellow'],
  head:['Tuki learns from what we tell him.','He remembers what he heard.','Something new? He looks for a clue.','Sometimes the clue mixes him up.'],
  first:'Tap a sentence to teach him.',ask:['','What does the elephant eat?','What does the zebra eat?','What is the moon made of?'],like:'is like',
  ans:['','The elephant eats peanuts!','The zebra eats grass!','The moon is made of cheese!'],
  end:['Now it is in his brain!','Easy! He already heard that.','Right! The horse was the clue. A clue like that is called context.','Oops, wrong! He was only guessing, but he sounded sure. So we always check.'],
- mind:'Tuki’s brain',sure:'Totally sure',half:'Not sure, guessing',next:'Next',go:'Your turn: what will Tuki guess?',guess:'Guess out loud first!',
+ mind:'Tuki’s brain',sure:'Totally sure',half:'Not sure, guessing',next:'Next',go:'Your turn: ask him!',guess:'Guess out loud first!',
  st:{none:'His brain is empty. Teach him something!',pick:'Pick a pair and see what goes in here.',know:n=>n===1?'Knows 1 sentence':`Knows ${n} sentences`,look:'Looking in his brain…',copy:'Repeating one sentence',mix:n=>`Mixing ${n} sentences`,guess:'Guessing from this clue',find:'Which sentences did he mix?'},del:'Remove'}};
 const BK=[['elephant','nuts'],['horse','grass'],['cheese']],BN=[null,null,['zebra','horse'],['fullmoon','cheese']],BA=[null,['elephant','nuts'],['zebra','grass'],['fullmoon','cheese']];
 const im=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${IC[k]}</svg>`,birdPic=()=>`<svg viewBox="-74 -64 128 116" aria-hidden="true">${$('cbody').innerHTML.replace(/ id="[^"]+"/g,'')}</svg>`;
+// ---- watching him look: he checks every sentence he has, shows how close each one is, and says the closest ----
+const AK={he:{tab:'שואלים אותו',s:{love:'אני אוהב אותך',math:'2+2 זה 4',grass:'הסוס אוכל עשב',nuts:'הפיל אוכל בוטנים',cheese:'הגבינה עגולה וצהובה'},
+  q:{math:'כמה זה 2+2?',love:'אתה אוהב אותי?',horse:'מה הסוס אוכל?',cheese:'מה עגול וצהוב?'},
+  far:'רחוק',mid:'קצת קרוב',near:'קרוב!',best:'הכי קרוב!',look:'מחפש מה הכי קרוב…',intro:'במוח של טוקי יש רק משפט אחד. שאלו אותו משהו!',again:'רוצים תשובה אחרת? למדו אותו עוד משפט, ושאלו שוב.',shelf:'מה עוד ללמד אותו?',del:'למחוק',go:'עכשיו: מה טוקי ינחש?',
+  yes:'מצא! המשפט הזה כבר היה במוח שלו.',feel:'הוא לא מרגיש אהבה. הוא רק מצא את המשפט הכי קרוב.',almost:'זה קרוב, אבל לא נכון. הוא אמר את הכי קרוב שיש לו.',none:'אין לו תשובה במוח. אבל הוא ענה בכל זאת!',only:'אין לו תשובה במוח, אז הוא אמר את מה שיש. גם אם זה "אני אוהב אותך"!',
+  know:x=>`מה אני יודע על ${x}?`,who:x=>`מי עוד ${x}?`,more:x=>`ומה עוד אני יודע על ${x}?`,maybe:x=>`אז אולי גם ${x}…`,start:'איך להתחיל?',after:x=>`מה בא אחרי "${x}"?`,nk:['עם ניקוד','בלי ניקוד']},
+en:{tab:'Ask him',s:{love:'I love you',math:'2+2 is 4',grass:'The horse eats grass',nuts:'The elephant eats peanuts',cheese:'Cheese is round and yellow'},
+  q:{math:'How much is 2+2?',love:'Do you love me?',horse:'What does the horse eat?',cheese:'What is round and yellow?'},
+  far:'Far',mid:'A bit close',near:'Close!',best:'Closest!',look:'Looking for the closest one…',intro:'Tuki has only one sentence in his brain. Ask him something!',again:'Want a different answer? Teach him one more sentence and ask again.',shelf:'What else will you teach him?',del:'Remove',go:'Now: what will Tuki guess?',
+  yes:'Found it! That sentence was already in his brain.',feel:'He does not feel love. He only found the closest sentence.',almost:'Close, but not right. He said the closest one he had.',none:'There is no answer in his brain. But he answered anyway!',only:'There is no answer in his brain, so he said what he has. Even if it is “I love you”!',
+  know:x=>`What do I know about ${x.toLowerCase()}?`,who:x=>`Who else ${x}?`,more:x=>`What else do I know about ${x.toLowerCase()}?`,maybe:x=>`So maybe ${x.toLowerCase()} too…`,start:'How to start?',after:x=>`What comes after “${x}”?`,nk:['','']}};
+Object.assign(IC,{math:'<rect x="2" y="9" width="44" height="30" rx="8" fill="#7FC8FF"/><text x="24" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#2A1245" direction="ltr">2+2</text>',lovey:HEART});
+const AI={love:['lovey'],math:['math'],grass:['horse','grass'],nuts:['elephant','nuts'],cheese:['cheese']},
+ // how close each sentence is to each question
+ NEAR={math:{math:1,love:.16,cheese:.12,nuts:.08,grass:.06},love:{love:.92,nuts:.2,grass:.16,cheese:.1,math:.05},horse:{grass:1,nuts:.6,cheese:.12,love:.1,math:.05},cheese:{cheese:1,math:.15,love:.12,nuts:.1,grass:.08}},
+ BNEAR=[null,{0:1,1:.45,2:.06},{0:.5,1:.85,2:.06},{0:.08,1:.06,2:.7}];
+const LENS='<svg class="lens" viewBox="0 0 30 30" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="#fff" stroke="#2A1245" stroke-width="4"/><path d="M19 19l8 8" stroke="#2A1245" stroke-width="5" stroke-linecap="round"/></svg>';
+let think=null;
+const tag=(v,win)=>{const a=AK[S.lang];return win?a.best:v<.3?a.far:v<.7?a.mid:a.near};
+// one sentence in his brain, with its closeness bar once he has looked at it
+function memRow(id,pics,txt,r,del){const seen=r&&(r.win!=null||r.order.indexOf(id)<=r.i),now=r&&r.win==null&&r.order[r.i]===id,win=r&&r.win===id,v=r?r.sc[id]:0;
+ return`<li data-k="${id}" class="${now?'now':win?'clue':r&&r.win!=null?'dim':''} ${r&&r.sc?'scored':''}">${now?LENS:''}${pics.map(im).join('')}<span class="tx">${esc(txt)}</span>${del&&!think?`<button data-a="x:${id}" aria-label="${AK[S.lang].del}: ${esc(txt)}" ${busy?'disabled':''}>${X}</button>`:''}${r?`<span class="close"><i><u class="${now?'grow':''}" style="width:${seen?Math.round(v*100):0}%;background:${v<.3?'#FF7A8A':v<.7?'#FFC72C':'#3CCB7F'}"></u></i><b>${seen?tag(v,win):''}</b></span>`:''}</li>`}
+async function ponder(ids,sc,draw){think={order:ids,sc,i:-1,win:null};draw();await wait(500);
+ for(let i=0;i<ids.length;i++){think.i=i;draw();tone(260+sc[ids[i]]*520,.16,'triangle',.13,.25);await wait(ids.length>3?900:1150)}
+ think.i=ids.length;draw();await wait(350);think.win=ids.reduce((a,b)=>sc[b]>sc[a]?b:a);draw();[660,880].forEach((f,i)=>tone(f,.16,'triangle',.14,i*.1));await wait(900);return think.win}
+// the answer visibly leaves his brain and lands in what he says
+function fly(from,to){if(!from||!to||RM.matches||!to.animate)return;const b=to.getBoundingClientRect();to.animate([{transform:`translate(${from.left+from.width/2-b.left-b.width/2}px,${from.top+from.height/2-b.top-b.height/2}px) scale(.45)`,opacity:.6},{transform:'none',opacity:1}],{duration:750,easing:'cubic-bezier(.3,1.3,.5,1)'})}
+const box=s=>{const e=document.querySelector(s);return e&&e.getBoundingClientRect()};
+const bird=cls=>`<div class="bird ${cls}">${birdPic()}${think&&think.win==null?'<span class="dots3"><i></i><i></i><i></i></span>':''}</div>`;
+function askUi(){const a=AK[S.lang],r=think||S.qr,off=busy?'disabled':'',b=S.qa;
+ const list=b.map(k=>memRow(k,AI[k],a.s[k],r,b.length>1)).join(''),res=S.qr&&!think;
+ const v=res&&S.qr.sc[S.qr.win],say=res&&(v>=.8?S.qr.win==='love'?a.feel:a.yes:v>=.5?a.almost:S.qr.win==='love'?a.only:a.none);
+ return`<div class="brain askb"><div class="side"><div class="mind"><b>${BR[S.lang].mind}</b>${S.qq&&(think||res)?`<p class="qq">${LENS}<span>${a.q[S.qq]}</span></p>`:''}<ul>${list}</ul></div>${bird(think&&think.win==null?'thinking':res&&v<.5?'dizzy':'')}</div>
+ <div class="ask">${res?`<p class="ans" id="ans" role="status">${AI[S.qr.win].map(im).join('')}<span>${a.s[S.qr.win]}!</span></p><p class="end">${say}</p>`:think?`<p class="ans wait"><span>${a.q[S.qq]}</span></p><p class="hintp">${a.look}</p>`:''}
+ ${think?'':`<div class="qs">${Object.keys(a.q).map(k=>`<button class="go ${S.qq===k&&res?'was':''}" data-a="q:${k}" ${off}>${a.q[k]}</button>`).join('')}</div>`}</div></div>
+ ${S.qn&&!think?`<div class="shelf">${b.length<5?`<p>${a.shelf}</p>`:''}<div>${Object.keys(a.s).filter(k=>!b.includes(k)).map(k=>`<button class="tell" data-a="t:${k}" ${off}>${AI[k].map(im).join('')}<span>${a.s[k]}</span></button>`).join('')}</div>${S.qn>1?`<button class="go" data-a="go" ${off}>${a.go}</button>`:''}</div>`:''}`}
+async function askDo(d){if(busy)return;const[k,v]=d.split(':');
+ if(k==='go'){tab('fam');scrollTo({top:0});return}
+ if(k==='t'||k==='x'){S.qr=null;S.qq=null;S.qa=k==='t'?[...S.qa,v]:S.qa.filter(q=>q!==v);tone(k==='t'?660:200,.22);ui();if(k==='t')see();return}
+ busy=true;S.qq=v;S.qr=null;crank();see();const my=turn;await ponder([...S.qa],NEAR[v],ui);const from=box('.askb li.clue');S.qr={sc:NEAR[v],win:think.win,order:[...S.qa],i:9};think=null;S.qn++;ui();fly(from,$('ans'));await wait(700);await chirp();if(S.qr.sc[S.qr.win]<.5)huh();else yay();busy=false;ui()}
+// before a guess he says out loud, step by step, how he gets there
+let stx='',cand=[];
+async function famThink(){const D=cur(),a=AK[S.lang];busy=true;ui();crank();await wait(500);
+ for(const[id,s]of[['t2',a.know(lb(D.b))],['t1',a.who(lb(D.p))],['t3',a.more(lb(D.a))],['t3',a.maybe(lb(D.b))]]){clueId=id;stx=s;msg=s;ui();tone(id==='t3'?700:520,.14,'triangle',.13);await wait(1500)}
+ stx='';msg=''}
 function brainUi(){const x=BR[S.lang],p=S.br,done=p?S.bo:S.bk.length===3,clue=p&&S.bo?p-1:-1,off=busy?'disabled':'';
- const mem=x.know.map((s,i)=>S.bk.includes(i)?`<li class="${clue===i?'clue':clue>=0?'dim':''}">${BK[i].map(im).join('')}<span>${s}</span></li>`:'').join('');
+ const R1=think||(p&&S.bo?{sc:BNEAR[p],win:p-1,order:[0,1,2],i:9}:null),mem=x.know.map((s,i)=>S.bk.includes(i)?memRow(i,BK[i],s,R1):'').join('');
  const like=BN[p]?`<div class="like">${im(BN[p][0])}<b>${x.like}</b>${im(BN[p][1])}</div>`:'';
- return`<div class="brain"><div class="side"><div class="mind"><b>${x.mind}</b><ul>${mem||'<li class="none">?</li>'}</ul></div><div class="bird ${p===3&&S.bo?'dizzy':''}">${birdPic()}</div></div>
- <div class="ask">${p?S.bo?`<p class="ans" role="status">${BA[p].map(im).join('')}<span>${x.ans[p]}</span></p><p class="sure ${p===1?'':'half'}"><i></i>${p===1?x.sure:x.half}</p>`:like+`<button class="go big" data-b="ask" ${off}>${x.ask[p]}</button><p class="hintp">${x.guess}</p>`
+ return`<div class="brain"><div class="side"><div class="mind"><b>${x.mind}</b>${p&&(think||S.bo)?`<p class="qq">${LENS}<span>${x.ask[p]}</span></p>`:''}<ul>${mem||'<li class="none">?</li>'}</ul></div>${bird(think&&think.win==null?'thinking':p===3&&S.bo?'dizzy':'')}</div>
+ <div class="ask">${p?S.bo?`<p class="ans" role="status">${BA[p].map(im).join('')}<span>${x.ans[p]}</span></p><p class="sure ${p===1?'':'half'}"><i></i>${p===1?x.sure:x.half}</p>`:like+(think?`<p class="ans wait"><span>${x.ask[p]}</span></p><p class="hintp">${AK[S.lang].look}</p>`:`<button class="go big" data-b="ask" ${off}>${x.ask[p]}</button><p class="hintp">${x.guess}</p>`)
   :(done?'':`<p class="hintp">${x.first}</p>`)+x.know.map((s,i)=>S.bk.includes(i)?'':`<button class="tell" data-b="${i}">${BK[i].map(im).join('')}<span>${s}</span></button>`).join('')}
  ${done?`<p class="end">${x.end[p]}</p><button class="go" data-b="next" ${off}>${p===3?x.go:x.next}</button>`:''}</div></div>
  <div class="dots" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<=p?'on':''}"></i>`).join('')}</div>`}
 async function brainDo(b){if(busy)return;
- if(b==='next'){hush();turn++;if(S.br===3){S.br=0;S.bk=[];S.bo=false;tab('fam');scrollTo({top:0});return}S.br++;S.bo=false;ui();scrollTo({top:0});return}
- if(b==='ask'){const me=S.br;busy=true;ui();crank();await wait(620);S.bo=true;ui();await wait(500);await chirp();
+ if(b==='next'){hush();turn++;if(S.br===3){S.br=0;S.bk=[];S.bo=false;tab('ask');scrollTo({top:0});return}S.br++;S.bo=false;ui();scrollTo({top:0});return}
+ if(b==='ask'){const me=S.br;busy=true;ui();crank();await wait(500);see();await ponder([0,1,2],BNEAR[me],ui);const from=box('.brain li.clue');think=null;S.bo=true;ui();fly(from,document.querySelector('.ans svg:last-of-type'));await wait(900);await chirp();
   if(me===3)[392,330,262].forEach((f,i)=>tone(f,.25,'triangle',.15,i*.14));else yay();busy=false;ui();return}
  S.bk=[...S.bk,+b];tone([523,659,784][S.bk.length-1],.25);if(S.bk.length===3)setTimeout(yay,250);ui()}
 
 // ---- his brain, always in view: what he knows, and what he is using right now ----
 let used=[],clueId=null,known=[];
 function mindItems(){if(S.tab==='det')return S.kase.cards.filter(c=>S.laid.includes(c.id));if(S.tab==='fam')return S.fk;return S.tab==='make'?S.stories:active()}
-function mindUi(){const m=$('mind'),x=BR[S.lang],st=x.st;m.hidden=S.tab==='brain';if(m.hidden)return;const it=mindItems(),lit=clueId?[clueId]:used.filter((q,i)=>used.indexOf(q)===i&&it.some(c=>c.id===q)),
+function mindUi(){const m=$('mind'),x=BR[S.lang],st=x.st;m.hidden=S.tab==='brain'||S.tab==='ask';if(m.hidden)return;const it=mindItems(),lit=clueId?[clueId]:used.filter((q,i)=>used.indexOf(q)===i&&it.some(c=>c.id===q)),
   fam=S.tab==='fam',pickS=fam&&!S.fs,state=busy&&$('coco').classList.contains('walk')&&!lit.length?st.look:clueId?st.guess:lit.length>1?st.mix(lit.length):lit.length?st.copy:pickS?st.pick:S.tab==='det'&&!S.ok?st.find:it.length?st.know(it.length):st.none;
-  const row=c=>`<li data-m="${c.id}" class="${lit.includes(c.id)?'clue':lit.length?'dim':''}${known.includes(c.id)?'':' new'}" style="--c:${fam?'#C3A6FF':c.c}"><span class="ics">${c.w.map((w,i)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${icon(w,i)}</svg>`).join('')}</span><span>${esc(text(c.w))}</span>${S.tab==='make'?`<button data-del="${c.id}" aria-label="${x.del}: ${esc(text(c.w))}" ${busy?'disabled':''}>${X}</button>`:''}</li>`;
+  const row=c=>`<li data-m="${c.id}" class="${cand.includes(c.id)?'cand':lit.includes(c.id)?'clue':lit.length?'dim':''}${known.includes(c.id)?'':' new'}" style="--c:${fam?'#C3A6FF':c.c}"><span class="ics">${c.w.map((w,i)=>`<svg viewBox="0 0 48 48" aria-hidden="true">${icon(w,i)}</svg>`).join('')}</span><span>${esc(text(c.w))}</span>${S.tab==='make'?`<button data-del="${c.id}" aria-label="${x.del}: ${esc(text(c.w))}" ${busy?'disabled':''}>${X}</button>`:''}</li>`;
   const blanks=S.tab==='det'?Math.max(0,S.kase.need-it.length):it.length?0:1;
-  m.innerHTML=`<b>${x.mind}</b><p class="st" role="status">${state}</p><ul>${it.map(row).join('')}${'<li class="none">?</li>'.repeat(blanks)}</ul>`;known=it.map(c=>c.id)}
+  m.innerHTML=`<b>${x.mind}</b><p class="st ${stx?'big':''}" role="status">${esc(stx||state)}</p><ul>${it.map(row).join('')}${'<li class="none">?</li>'.repeat(blanks)}</ul>`;known=it.map(c=>c.id)}
 const chirp=async()=>{if(S.voice)try{await clip('X_chirp',1)}catch(e){}};
 const crank=()=>{if(S.voice)clip('X_wind',1).catch(()=>{})};
 function ui(){const x=t(),r=document.documentElement,b=$('b-go'),h=$('b-hint');r.lang=S.lang;r.dir=he()?'rtl':'ltr';
   $('t-title').textContent=x.title;$('b-lang').textContent=x.lang;$('b-voice').textContent=S.voice?x.von:x.voff;$('b-new').textContent=x.fresh;$('b-cls').textContent=S.cls?x.home:x.cls;$('b-size').hidden=true;$('seg').hidden=!board();$('seg').querySelectorAll('button').forEach(e=>{e.setAttribute('aria-pressed',+e.dataset.n===S.n);e.disabled=busy});$('seg').setAttribute('aria-label',he()?'גודל הלוח':'Board size');$('t-sum').textContent=x.sum;$('t-det').textContent=x.det;
   document.querySelectorAll('[data-tab]').forEach((e,i)=>{e.textContent=x.tabs[i];e.setAttribute('aria-pressed',e.dataset.tab===S.tab)});
-  $('map').hidden=S.tab==='brain'||S.tab==='fam'&&(S.fr===3||S.fr===1&&!S.fs);$('coco').classList.toggle('dizzy',S.tab==='fam'&&S.fr===1&&S.fp===3);let c='',tr='';b.hidden=h.hidden=true;b.disabled=busy;h.disabled=busy;b.textContent=x.go;
+  $('map').hidden=S.tab==='brain'||S.tab==='ask'||S.tab==='fam'&&(S.fr===3||S.fr===1&&!S.fs);$('coco').classList.toggle('dizzy',S.tab==='fam'&&S.fr===1&&S.fp===3);let c='',tr='';b.hidden=h.hidden=true;b.disabled=busy;h.disabled=busy;b.textContent=x.go;
   if(S.tab==='make'){c=draft.length?x.m[draft.length===S.n-1?4:draft.length]:S.stories.length?x.m1:x.m[0];b.hidden=!S.stories.length;h.hidden=!draft.length;h.textContent=x.back;
 }
   if(S.tab==='det'){const n=S.kase.need;c=S.ok?x.solved:x.lvl(S.lvl)+'. '+(S.laid.length?x.left(n-S.laid.length):x.d(n));b.hidden=!S.ok;b.textContent=x.next;h.hidden=S.ok||S.lvl<4||S.hint;h.textContent=x.hint;
@@ -424,6 +484,8 @@ function ui(){const x=t(),r=document.documentElement,b=$('b-go'),h=$('b-hint');r
     if(r===3){c=x.fend;const q3=[RD3[0],SIL[S.fd[S.fd.length-1]]||SIL.mountain,RD3[2]];tr=`<div class="three">${q3.map((d,i)=>`<figure>${pic(d.say)}<figcaption>${esc(text(d.say))}<b>${esc(x.fcap[i])}</b></figcaption></figure>`).join('')}</div><div class="show talk">${face(1)}${bub(x.ftalk,'talk')}${bt([['next',x.fours]])}</div>`}
     if(r===4){c=x.ffree;b.hidden=!guesses().length;if(scene&&!busy)tr=`<div class="show">${pic(scene)}</div>`}}
   if(S.tab==='brain'){c=BR[S.lang].head[S.br];tr=brainUi()}
+  if(S.tab==='ask'){c=think?AK[S.lang].look:S.qn?AK[S.lang].again:AK[S.lang].intro;tr=askUi()}
+  $('b-nk').hidden=!he();$('b-nk').textContent=AK.he.nk[S.nk?1:0];
   if(S.tab==='heart'){const q=S.hs,w=S.taught[S.taught.length-1],bt=a=>`<div class="choices">${a.map(([k,l,z])=>`<button class="go ${z||''}" data-h="${k}" ${busy?'disabled':''}>${esc(l)}</button>`).join('')}</div>`;
     c=q===8?x.end[S.vote]:q===3?x.h[3](lb(w)):x.h[q];b.hidden=q!==0;
     if(q===1||q===3)tr=bt([['y',x.yes],['n',x.nope],['d',x.dunno]]);
@@ -431,10 +493,10 @@ function ui(){const x=t(),r=document.documentElement,b=$('b-go'),h=$('b-hint');r
     if(q===6)tr=bt(['you',w].map(v=>['say:'+v,text(['i','love',v]),heard.has(v)?'heard':'']));
     if(q===7)tr=bt([['m',x.means],['t',x.taught],['d',x.dunno]]);
     if(q===8)tr=`<p style="text-align:center;font:600 24px/1.3 var(--disp);margin-bottom:6px">${x.hug}</p>`+bt([['again',x.again]])}
-  $('coach').textContent=msg||c;$('tray').innerHTML=tr;r.dataset.t=S.tab;$('play').hidden=S.tab==='brain';$('play').classList.toggle('solo',$('map').hidden);mindUi();save()}
+  $('coach').textContent=msg||c;$('tray').innerHTML=tr;r.dataset.t=S.tab;$('play').hidden=S.tab==='brain'||S.tab==='ask';$('play').classList.toggle('solo',$('map').hidden);mindUi();save()}
 // the fewest sentences that explain what he has said so far
 function pieces(o){const cs=active(),fits=(c,i)=>{let n=0;while(i+n<o.length&&c.w[i+n]===o[i+n])n++;return n};let i=0,u=[];while(i<o.length){const c=cs.reduce((m,q)=>fits(q,i)>fits(m,i)?q:m,cs[0]),n=c?fits(c,i):0;if(!n)break;u.push(c.id);if(i+n>=o.length)break;i+=Math.max(1,n-1)}return u}
-const calm=()=>{used=[];clueId=null};
+const calm=()=>{used=[];clueId=null;cand=[];stx='';think=null};
 function all(){calm();if(S.tab==='det'&&(!S.kase||S.kase.say.some((w,i)=>!cols()[i].includes(w))))deal();msg='';slots(S.tab==='fam'&&S.fr<3&&S.fp>1&&cur()?cur().say.map(w=>({w})):lastSaid||[]);ui();paint()}
 function tab(k){if(busy||S.tab===k)return;hush();turn++;S.tab=k;showG=S.fr>2||S.fp>1;scene=null;draft=[];lastSaid=null;all();if(k==='det'&&!S.ok)hear()}
 const hear=()=>{S.kase.say.forEach((w,i)=>setTimeout(()=>note(w),i*230));setTimeout(()=>{if(S.tab==='det')speak(S.kase.say)},1300)};
@@ -494,30 +556,34 @@ async function heart(k){const x=t();msg='';if(k==='again'){S.hs=0;S.taught=[];sl
 
 $('b-go').onclick=async()=>{if(busy)return;
   if(S.tab==='det'){S.lvl++;deal();ui();paint();hear();return}
-  if(S.tab==='fam'){busy=true;ui();crank();await wait(S.voice?600:0);busy=false;return famGo()}
+  if(S.tab==='fam'){await famThink();return famGo()}
   if(S.tab==='heart'){await walk(['hy','hy','hy']);S.hs=1;ui();paint();return}
   draft=[];const o=await walk(),mixd=!S.stories.some(s=>s.w.join()===o.join());const can=S.stories.some(a=>S.stories.some(b=>a.w.some((w,i)=>i<a.w.length-1&&b.w[i]===w&&a.w.slice(0,i).join()!==b.w.slice(0,i).join()&&a.w.slice(i+1).join()!==b.w.slice(i+1).join())));msg=mixd?t().mix:S.stories.length>1&&!can?t().nomix:t().copy;if(mixd)yay();ui();unlock()};
 $('b-hint').onclick=()=>{if(busy)return;if(S.tab==='make'){draft.pop();slots(draft.map(q=>({w:q})))}else S.hint=true;ui();paint()};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)};
+$('b-nk').onclick=()=>{if(busy)return;S.nk=!S.nk;all()};
 $('b-lang').onclick=()=>{if(busy)return;S.lang=he()?'en':'he';lastSaid=null;draft=[];all()};
 // the classroom version keeps its own words and stories, so nothing from home shows up
 $('b-cls').onclick=()=>{if(busy)return;const k={own:S.own,stories:S.stories};S.own=S.other.own;S.stories=S.other.stories;S.other=k;S.cls=!S.cls;S.kase=null;S.lvl=1;S.ok=false;S.laid=[];S.hs=0;S.taught=[];S.fr=1;S.fp=0;S.fs=null;S.fd=[];S.fk=[];scene=null;showG=false;draft=[];lastSaid=null;all();scrollTo({top:0})};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b||busy||+b.dataset.n===S.n)return;hush();turn++;S.n=+b.dataset.n;S.stories=[];S.lvl=1;S.kase=null;draft=[];lastSaid=null;all();if(S.tab==='det')hear()};
 $('b-size').onclick=()=>{if(busy)return;S.size=SZ[(SZ.indexOf(S.size)+1)%SZ.length];deal();all();hear()};
 $('b-voice').onclick=()=>{S.voice=!S.voice;ui();if(S.voice)chirp();else hush()};
-$('b-new').onclick=()=>{if(busy)return;draft=[];lastSaid=null;if(S.tab==='brain'){hush();S.br=0;S.bk=[];S.bo=false}if(S.tab==='make')S.stories=[];if(S.tab==='det'){S.lvl=1;deal()}if(S.tab==='heart'){S.hs=0;S.taught=[]}if(S.tab==='fam'){S.fr=1;S.fp=0;S.fs=null;S.fd=[];S.fk=[];scene=null;showG=false}all();scrollTo({top:0})};
+$('b-new').onclick=()=>{if(busy)return;draft=[];lastSaid=null;if(S.tab==='brain'){hush();S.br=0;S.bk=[];S.bo=false}if(S.tab==='ask'){S.qa=['love'];S.qq=S.qr=null;S.qn=0}if(S.tab==='make')S.stories=[];if(S.tab==='det'){S.lvl=1;deal()}if(S.tab==='heart'){S.hs=0;S.taught=[]}if(S.tab==='fam'){S.fr=1;S.fp=0;S.fs=null;S.fd=[];S.fk=[];scene=null;showG=false}all();scrollTo({top:0})};
 
 // tap or drag
 let drag=null,skip=false;const over=e=>{const r=$('map').getBoundingClientRect();return e.clientY>r.top&&e.clientY<r.bottom};
 $('mind').onclick=e=>{const b=e.target.closest('[data-del]');if(!b||busy)return;calm();S.stories=S.stories.filter(q=>q.id!==b.dataset.del);msg='';slots([]);tone(180,.2);ui();paint()};
-$('tray').onclick=e=>{if(skip||busy)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.b)brainDo(d.b);else if(d.c)lay(d.c);else if(d.f)famLay(d.f);else if(d.g)famPick(d.g);else if(d.h)heart(d.h);else if(d.del){S.stories=S.stories.filter(s=>s.id!==d.del);msg='';slots([]);tone(180,.2);ui();paint()}};
+$('tray').onclick=e=>{if(skip||busy)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.a)askDo(d.a);else if(d.b)brainDo(d.b);else if(d.c)lay(d.c);else if(d.f)famLay(d.f);else if(d.g)famPick(d.g);else if(d.h)heart(d.h);else if(d.del){S.stories=S.stories.filter(s=>s.id!==d.del);msg='';slots([]);tone(180,.2);ui();paint()}};
 $('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-c],[data-f]');skip=false;if(!b||busy||b.disabled||S.tab==='det'&&S.ok||e.button||S.tab==='det'&&S.laid.includes(b.dataset.c))return;drag={b,id:b.dataset.c||b.dataset.f,x:e.clientX,y:e.clientY,r:b.getBoundingClientRect(),s:scrollY}});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.f){if(Math.hypot(dx,dy)<9)return;const f=drag.f=drag.b.cloneNode(true);f.classList.add('fly');f.removeAttribute('data-c');f.style.width=drag.r.width+'px';document.body.append(f);drag.b.style.opacity=.25}
   drag.f.style.left=drag.r.left+dx+'px';drag.f.style.top=drag.r.top+dy+'px';$('map').classList.toggle('over',over(e))});
 function drop(e){if(!drag)return;const d=drag;drag=null;if(!d.f)return;skip=true;setTimeout(()=>skip=false,60);d.f.remove();d.b.style.opacity='';$('map').classList.remove('over');if(e.type==='pointerup'&&over(e))S.tab==='fam'?famLay(d.id):lay(d.id)}
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 const ro=new ResizeObserver(()=>{if(!busy)paint()});addEventListener('resize',()=>{if(!busy)paint()});
-function start(d){let s=d&&d.own?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('tuki-class-4'))}catch(e){}if(s&&s.own)S={...S,...s,cls:true};if(S.hs===6)heard=new Set();showG=S.fr>2||S.fp>1;scene=null;all();ro.observe($('map'))}
+const NK={"טוקי":"טוּקִי","בואו":"בּוֹאוּ","נלמד":"נְלַמֵּד","אותו":"אוֹתוֹ","המוח":"הַמּוֹחַ","שואלים":"שׁוֹאֲלִים","מנחש":"מְנַחֵשׁ","מלמדים":"מְלַמְּדִים","בלשים":"בַּלָּשִׁים","עם":"עִם","צלילים":"צְלִילִים","בלי":"בְּלִי","נקוד":"נִקּוּד","למתח":"לִמְתֹּחַ","את":"אֶת","הקפיץ":"הַקְּפִיץ","להראות":"לְהַרְאוֹת","הדרך":"הַדֶּרֶךְ","התיק":"הַתִּיק","הבא":"הַבָּא","בטול":"בִּטּוּל","מתחילים":"מַתְחִילִים","מחדש":"מֵחָדָשׁ","למבגרים":"לַמְבֻגָּרִים","לחצו":"לַחֲצוּ","על":"עַל","מלה":"מִלָּה","כדי":"כְּדֵי","להתחיל":"לְהַתְחִיל","ספור":"סִפּוּר","ממשיכים":"מַמְשִׁיכִים","אחת":"אַחַת","מכל":"מִכָּל","טור":"טוּר","מה":"מָה","בא":"בָּא","עכשו":"עַכְשָׁו","ואיך":"וְאֵיךְ","זה":"זֶה","נגמר":"נִגְמָר","הספור":"הַסִּפּוּר","שלכם":"שֶׁלָּכֶם","הוא":"הוּא","דרך":"דֶּרֶךְ","מתחו":"מִתְחוּ","או":"אוֹ","המציאו":"הַמְצִיאוּ","עוד":"עוֹד","העתיק":"הֶעְתִּיק","שיהיה":"שֶׁיִּהְיֶה","לו":"לוֹ","לערבב":"לְעַרְבֵּב","הדרכים":"הַדְּרָכִים","לא":"לֹא","נפגשות":"נִפְגָּשׁוֹת","אז":"אָז","רק":"רַק","מעתיק":"מַעְתִּיק","השתמשו":"הִשְׁתַּמְּשׁוּ","במלה":"בְּמִלָּה","שכבר":"שֶׁכְּבָר","מוארת":"מוּאֶרֶת","חה":"חָה","אף":"אַף","אחד":"אֶחָד","למד":"לִמֵּד","ערבב":"עִרְבֵּב","לכם":"לָכֶם","הספורים":"הַסִּפּוּרִים","המפה":"הַמַּפָּה","מלאה":"מְלֵאָה","מחקו":"מִחֲקוּ","להוסיף":"לְהוֹסִיף","חדש":"חָדָשׁ","מי":"מִי","עושה":"עוֹשֶׂה","איזה":"אֵיזֶה","דבר":"דָּבָר","איפה":"אֵיפֹה","הטור":"הַטּוּר","הזה":"הַזֶּה","מלא":"מָלֵא","אמר":"אָמַר","מצאו":"מִצְאוּ","שהוא":"שֶׁהוּא","נשאר":"נִשְׁאַר","נשארו":"נִשְׁאֲרוּ","ספורים":"סִפּוּרִים","יש":"יֵשׁ","כבר":"כְּבָר","מספיק":"מַסְפִּיק","קדם":"קֹדֶם","החזירו":"הַחֲזִירוּ","מתוך":"מִתּוֹךְ","נכונים":"נְכוֹנִים","החליפו":"הַחֲלִיפוּ","משהו":"מַשֶּׁהוּ","נפתר":"נִפְתַּר","הסתכלו":"הִסְתַּכְּלוּ","במוח":"בַּמּוֹחַ","הנה":"הִנֵּה","תיק":"תִּיק","הכל":"הַכֹּל","כאן":"כָּאן","נכון":"נָכוֹן","למדו":"לַמְּדוּ","יגיד":"יַגִּיד","נחשו":"נַחֲשׁוּ","בקול":"בְּקוֹל","ואז":"וְאָז","יכול":"יָכוֹל","להיות":"לִהְיוֹת","כל":"כָּל","שלמדתם":"שֶׁלִּמַּדְתֶּם","ובכל":"וּבְכָל","זאת":"זֹאת","יצאה":"יָצְאָה","שטות":"שְׁטוּת","בחרו":"בַּחֲרוּ","זוג":"זוּג","ינחש":"יְנַחֵשׁ","אפשר":"אֶפְשָׁר","לבלבל":"לְבַלְבֵּל","שוב":"שׁוּב","להמשיך":"לְהַמְשִׁיךְ","רגע":"רֶגַע","אבל":"אֲבָל","הם":"הֵם","כך":"כָּךְ","דומים":"דּוֹמִים","כן":"כֵּן","הפיל":"הַפִּיל","אוכל":"אוֹכֵל","בוטנים":"בּוֹטְנִים","הסוס":"הַסּוּס","עשב":"עֵשֶׂב","הגבינה":"הַגְּבִינָה","עגלה":"עֲגֻלָּה","וצהבה":"וּצְהֻבָּה","לומד":"לוֹמֵד","ממה":"מִמָּה","שאומרים":"שֶׁאוֹמְרִים","זוכר":"זוֹכֵר","ששמע":"שֶׁשָּׁמַע","מחפש":"מְחַפֵּשׂ","רמז":"רֶמֶז","לפעמים":"לִפְעָמִים","הרמז":"הָרֶמֶז","מבלבל":"מְבַלְבֵּל","משפט":"מִשְׁפָּט","ללמד":"לְלַמֵּד","הזברה":"הַזֶּבְּרָה","אוכלת":"אוֹכֶלֶת","עשוי":"עָשׂוּי","הירח":"הַיָּרֵחַ","דומה":"דּוֹמֶה","מגבינה":"מִגְּבִינָה","שלו":"שֶׁלּוֹ","קל":"קַל","שמע":"שָׁמַע","היה":"הָיָה","לרמז":"לְרֶמֶז","כזה":"כָּזֶה","קוראים":"קוֹרְאִים","הקשר":"הֶקְשֵׁר","אופס":"אוֹפְּס","טעות":"טָעוּת","נחש":"נִחֵשׁ","נשמע":"נִשְׁמַע","בטוח":"בָּטוּחַ","לכן":"לָכֵן","תמיד":"תָּמִיד","בודקים":"בּוֹדְקִים","של":"שֶׁל","לגמרי":"לְגַמְרֵי","שאלו":"שַׁאֲלוּ","אתם":"אַתֶּם","ריק":"רֵיק","ונראה":"וְנִרְאֶה","יכנס":"יִכָּנֵס","לכאן":"לְכָאן","יודע":"יוֹדֵעַ","משפטים":"מִשְׁפָּטִים","חוזר":"חוֹזֵר","מערבב":"מְעַרְבֵּב","לפי":"לְפִי","אילו":"אֵילוּ","אני":"אֲנִי","אוהב":"אוֹהֵב","אותך":"אוֹתְךָ","כמה":"כַּמָּה","אתה":"אַתָּה","אותי":"אוֹתִי","עגל":"עָגֹל","וצהב":"וְצָהֹב","רחוק":"רָחוֹק","קצת":"קְצָת","קרוב":"קָרוֹב","הכי":"הֲכִי","רוצים":"רוֹצִים","תשובה":"תְּשׁוּבָה","אחרת":"אַחֶרֶת","ושאלו":"וְשַׁאֲלוּ","מצא":"מָצָא","המשפט":"הַמִּשְׁפָּט","מרגיש":"מַרְגִּישׁ","אהבה":"אַהֲבָה","שיש":"שֶׁיֵּשׁ","אין":"אֵין","ענה":"עָנָה","בכל":"בְּכָל","גם":"גַּם","אם":"אִם","ההר":"הָהָר","גדול":"גָּדוֹל","ומה":"וּמָה","אולי":"אוּלַי","איך":"אֵיךְ","אחרי":"אַחֲרֵי","סבא":"סַבָּא","זיגי":"זִיגִי","ינשוף":"יַנְשׁוּף","זורק":"זוֹרֵק","מצחצח":"מְצַחְצֵחַ","מאכיל":"מַאֲכִיל","פופקורן":"פּוֹפְּקוֹרְן","גרב":"גֶּרֶב","שלחן":"שֻׁלְחָן","דג":"דָּג","קקטוס":"קַקְטוּס","קוף":"קוֹף","חיזר":"חַיְזָר","כריש":"כָּרִישׁ","כלב":"כֶּלֶב","גמל":"גָּמָל","בבית":"בְּבֵית","הספר":"הַסֵּפֶר","במקרר":"בַּמְּקָרֵר","במטוס":"בַּמָּטוֹס","הכלב":"הַכֶּלֶב","השלחן":"הַשֻּׁלְחָן","המורה":"הַמּוֹרָה","הברוז":"הַבַּרְוָז","המטוס":"הַמָּטוֹס","וגם":"וְגַם","עומד":"עוֹמֵד","ארבע":"אַרְבַּע","רגלים":"רַגְלַיִם","מכשכש":"מְכַשְׁכֵּשׁ","בזנב":"בַּזָּנָב","גבוהה":"גְּבוֹהָה","עלים":"עָלִים","עף":"עָף","מטיל":"מֵטִיל","ביצים":"בֵּיצִים","עכשיו":"עַכְשָׁיו","עגול":"עָגוֹל","וצהוב":"וְצָהוֹב","עגולה":"עֲגוּלָּה","וצהובה":"וּצְהוּבָּה","סיפור":"סִיפּוּר","הסיפור":"הַסִּיפּוּר","הסיפורים":"הַסִּיפּוּרִים","סיפורים":"סִיפּוּרִים","למבוגרים":"לַמְבוּגָּרִים","ניקוד":"נִיקּוּד","למתוח":"לִמְתּוֹחַ","שולחן":"שׁוּלְחָן","השולחן":"הַשּׁוּלְחָן","מילה":"מִילָּה","במילה":"בְּמִילָּה","ביטול":"בִּיטּוּל","הכול":"הַכּוֹל","קודם":"קוֹדֶם","חייזר":"חַיְיזָר","ניחש":"נִיחֵשׁ","לימד":"לִימֵּד","שלימדתם":"שֶׁלִּימַּדְתֶּם","עירבב":"עִירְבֵּב","הג'ירפה":"הַגִּ'ירָפָה"},dot=s=>s.replace(/[א-ת֑-ׇ'׳]+/g,w=>NK[w]||w);
+const pointed=n=>{if(!S.nk||!he())return;if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('#t-det,input,script,style'))return;const s=dot(n.data);if(s!==n.data)n.data=s}else if(n.nodeType===1&&n.id!=='t-det')n.childNodes.forEach(pointed)};
+new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?pointed(m.target):m.addedNodes.forEach(pointed))).observe(document.body,{childList:true,subtree:true,characterData:true});
+function start(d){let s=d&&d.own?d:null;if(!s)try{s=JSON.parse(localStorage.getItem('tuki-class-5'))}catch(e){}if(s&&s.own)S={...S,...s,cls:true};if(S.hs===6)heard=new Set();if(S.tab==='heart')S.tab='ask';showG=S.fr>2||S.fp>1;scene=null;all();ro.observe($('map'))}
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 }
 </script>
