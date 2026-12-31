@@ -2,9 +2,9 @@
 
 A bilingual game for families and classrooms about AI and feelings.
 
-- [עברית](https://giladkah.github.io/tuki/) · [English](https://giladkah.github.io/tuki/en/)
-- [Note Detectives](https://giladkah.github.io/tuki/detectives/) · [Classroom game](https://giladkah.github.io/tuki/class/)
-- [For teachers](https://giladkah.github.io/tuki/en/#classroom)
+- [עברית](https://insidetuki.com/) · [English](https://insidetuki.com/en/)
+- [Note Detectives](https://insidetuki.com/detectives/) · [Classroom game](https://insidetuki.com/class/)
+- [For teachers](https://insidetuki.com/en/#classroom)
 
 The site runs as static files on GitHub Pages. The toys use prepared examples and the classroom game stores its state on the device. No chat service, analytics script or account is required. The email and share links open external apps only when selected.
 

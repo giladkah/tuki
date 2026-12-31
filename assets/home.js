@@ -121,7 +121,7 @@ function language(){
  $('sheet').href=ROOT+'assets/class-'+lang+'.pdf';
  $('wa').href='https://wa.me/?text='+encodeURIComponent(t.msg+shareUrl());scene(false);if(window.extraUi)extraUi()
 }
-function shareUrl(){return 'https://giladkah.github.io/tuki/'+(lang==='en'?'en/':'')}
+function shareUrl(){return 'https://insidetuki.com/'+(lang==='en'?'en/':'')}
 $('copy').onclick=async()=>{const t=texts[lang];try{await navigator.clipboard.writeText(shareUrl());$('copyT').textContent=t.copied}catch{$('copyT').textContent=shareUrl()}setTimeout(()=>$('copyT').textContent=texts[lang].copy,2600)};
 $('lang').onclick=e=>{e.preventDefault();location.href=ROOT+(lang==='he'?'en/index.html':'index.html')+location.hash};
 function move(n){
