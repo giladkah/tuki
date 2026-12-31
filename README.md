@@ -1,8 +1,11 @@
-# Tuki
+# Inside Tuki
 
-A small game about a wind-up parrot, in Hebrew and English. It shows kids how AI guesses, and why it can sound sure and still be wrong.
+A bilingual game for families and classrooms about AI and feelings.
 
-- `class/` is the classroom version, with polite words only: https://giladkah.github.io/tuki/class/
-- `index.html` sends visitors there for now.
+- [עברית](https://giladkah.github.io/tuki/) · [English](https://giladkah.github.io/tuki/en/)
+- [Note Detectives](https://giladkah.github.io/tuki/detectives/) · [Classroom game](https://giladkah.github.io/tuki/class/)
+- [For teachers](https://giladkah.github.io/tuki/en/#classroom)
 
-Each page is one self-contained file. Words that kids add stay on their own device.
+The site runs as static files on GitHub Pages. The toys use prepared examples and the classroom game stores its state on the device. No chat service, analytics script or account is required. The email and share links open external apps only when selected.
+
+For local testing, run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root. Test both languages, the classroom route, the note game and the two activity downloads. Keep the existing `/class/` path stable for printed QR codes.
